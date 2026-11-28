@@ -1,0 +1,29 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      java: corretto8
+  pre_build:
+    commands:
+      - echo Logging in to AWS CodeArtifact...
+      - AWS_ACCOUNT_ID=``
+      - CODEARTIFACT_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain nextwork --domain-owner $AWS_ACCOUNT_ID --region eu-west-2 --query authorizationToken --output text`
+      - export CODEARTIFACT_AUTH_TOKEN
+      - chmod +x run_tests.sh scripts/*.sh
+  build:
+    commands:
+      - echo Build started on `date`
+      - mvn clean install -s settings.xml
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Packaging artifacts...
+      - mvn package -s settings.xml
+      - echo Running pre-deployment validation...
+      - ./run_tests.sh
+artifacts:
+  files:
+    - target/nextwork-web-project.war
+    - appspec.yml
+    - scripts/**/*
+  discard-paths: no
