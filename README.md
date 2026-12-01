@@ -107,8 +107,6 @@ A push to GitHub triggers AWS CodePipeline, which runs CodeBuild for build and a
 - **CloudWatch** — monitors system health and performance; sends email alerts when configured thresholds are breached
 - **CloudTrail** — logs API activity and security events, stored in S3
 
-**Worth adding for completeness:** the specific metrics and thresholds being alerted on (e.g. CPU utilisation, unhealthy host count, 5xx error rate) — "sends alerts when thresholds are reached" doesn't tell a reviewer what's actually being watched or why those particular signals were chosen.
-
 ---
 
 ## Cost Considerations
